@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            background-color: blanchedalmond;
+            font-family: Arial, sans-serif;
+        }
+
+        form {
+            border: 2px solid grey;
+            height: auto;
+            width: 320px;
+            background-color: white;
+            text-align: center;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            font-size: 16px;
+            width: 90%;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: blueviolet;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        label {
+            font-size: 16px;
+            display: block;
+            margin-top: 10px;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        a {
+            text-decoration: none;
+            color: blue;
+            display: block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <form onsubmit="return userDetails()">
+        <h1>EasyShop</h1>
+
+        <label for="FirstName">First Name</label>
+        <input type="text" id="FirstName" required>
+
+        <label for="LastName">Last Name</label>
+        <input type="text" id="LastName" required>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+
+        <button type="submit">Register</button>
+
+        <a href="login.html">Already have an account? Login</a>
+    </form>
+
+    <script>
+        function userDetails() {
+            var firstName = document.getElementById("FirstName").value;
+            var lastName = document.getElementById("LastName").value;
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if (firstName === "sohel" && lastName === "sayyed" && username === "sohelsayyed" && password === "sohel123") {
+                window.location.href = "login.html"; 
+                return false;
+            } else {
+                alert("Enter valid information");
+                return false;
+            }
+        }
+    </script>
+</body>
+
+</html>

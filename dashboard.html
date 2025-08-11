@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f8f8f8;
+      color: #333;
+    }
+
+    .slideshow-container {
+      max-width: 100%;
+      margin: 20px auto;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    .logo-img {
+      width: 45px;
+      height: 45px;
+      margin-left: 4px;
+      border-radius: 50%;
+    }
+
+    .search-bar input {
+      padding: 8px 15px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      width: 250px;
+    }
+
+    .icons i {
+      font-size: 20px;
+      margin: 0 12px;
+      cursor: pointer;
+    }
+
+    .section {
+      padding: 40px 30px;
+    }
+
+    .section h2 {
+      margin-bottom: 20px;
+      font-size: 26px;
+      border-bottom: 2px solid #4CAF50;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .product-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 60%;
+      height: 180px;
+      /* object-fit:scale-down; */
+      border-radius: 5px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .product-card .price {
+      color: #4CAF50;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .search-bar input {
+        width: 100px;
+      }
+
+      .section h2 {
+        font-size: 20px;
+      }
+    }
+
+    .cart {
+      width: 25px;
+      height: 25px;
+      margin-right: 4px;
+      border-radius: 50%;
+    }
+
+    .profile {
+      width: 25px;
+      height: 25px;
+      margin-right: 40px;
+      border-radius: 50%;
+    }
+
+    .cart-btn {
+      background: #f12711;
+      color: #fff;
+      border: none;
+      padding: 6px 22px;
+      font-size: 13px;
+      position:relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.3s ease, padding-left 0.3s ease;
+    }
+
+    .cart-btn i {
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      transform: translateY(-40%);
+      transition: left 0.3s ease;
+    }
+
+    .cart-btn:hover i {
+      left: 10px;
+    }
+     .category-bar {
+      display: flex;
+      justify-content: center;
+      background-color: #fff;
+      padding: 10px 20px;
+    }
+
+    .category {
+      width: 90px;
+      color: #333;
+      text-decoration: none;
+    }
+    .category img {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 5px;
+    }
+
+    .category:hover {
+      transform: scale(1.05);
+      color: #007bff;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      EasyShop
+      <img src="logo.jpg" alt="logo" class="logo-img">
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search products...">
+    </div>
+    <div class="icons">
+      <a href="addcart.html"> <img src="cart.png" alt="" class="cart"> </a>
+    </div>
+    <div class="icons">
+      <a href="profile.html"><img src="profile.jpg" alt="" class="profile"></a>
+      <h4>You</h4>
+    </div>
+  </header>
+   <div class="category-bar">
+    <a class="category" href="mobile.html"><img src="mobile.png" alt="Mobiles"><div>Mobiles</div></a>
+    <a class="category" href="fashion.html"><img src="fashion.png" alt="Fashion"><div>Fashion</div></a>
+    <a class="category" href="electronics.html"><img src="electronics.png" alt="Electronics"><div>Electronics</div></a>
+    <a class="category" href="#"><img src="furniture.png" alt="Furniture"><div>Furniture</div></a>
+    <a class="category" href="#"><img src="tv.png" alt="TV"><div>TVs</div></a>
+  </div>
+
+
+  <div class="slideshow-container">
+    <a href=""><img class="slide" src="fli.png" alt="image 1"></a>
+    <a href=""><img class="slide" src="gg.jpg" alt="image 2"></a>
+    <a href=""><img class="slide" src="img.jpg" alt="image 3"></a>
+  </div>
+
+
+  <div class="section">
+    <h2>Featured Products</h2>
+    <div class="row">
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="watch.jpg" alt="Smart Watch" class="product-image">
+          <div class="price">₹2,999</div>
+          <div class="product-details">
+            <h3>Smart Watch</h3>
+            <p>Fitness tracker with heart rate monitor</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="headphone.jpg" alt="Wireless Headphones" class="product-image">
+          <div class="price">₹4,499</div>
+          <div class="product-details" style="display: none;">
+            <h3>Wireless Headphones</h3>
+            <p>Noise cancelling over-ear</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="shoes.jpg" alt="Men's Shoes" class="product-image">
+          <div class="price">₹1,899</div>
+          <div class="product-details" style="display: none;">
+            <h3>Men's Shoes</h3>
+            <p>Stylish & comfortable sneakers</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="bag.jpg" alt="Backpack" class="product-image">
+          <div class="price">₹999</div>
+          <div class="product-details" style="display: none;">
+            <h3>Backpack</h3>
+            <p>Waterproof travel bag</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="food.jpg" alt="image" class="product-image">
+          <div class="price">₹2,999</div>
+          <div class="product-details" style="display: none;">
+            <h3>Food Spread</h3>
+            <p>with best test</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="tv.png" alt="image" class="product-image">
+          <div class="price">₹4,499</div>
+          <div class="product-details" style="display: none;">
+            <h3>TV </h3>
+            <p>85 inch display</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="mobile.png" alt="image" class="product-image">
+          <div class="price">₹14,899</div>
+          <div class="product-details" style="display: none;">
+            <h3>motrolla G85</h3>
+            <p>128GB ROM,8GB RAM </p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-3 mb-4">
+        <div class="product-card">
+          <img src="speaker.jpg" alt="image" class="product-image">
+          <div class="price">₹2999</div>
+          <div class="product-details" style="display: none;">
+            <h3>speaker</h3>
+            <p>Get the best base</p>
+            <button class="cart-btn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+            <button class="btn btn-warning btn-sm">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script>
+    let slideIndex = 0;
+    const showSlides = () => {
+      const slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {
+        slideIndex = 1;
+      }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 2000);
+    };
+    showSlides();
+
+
+    $(document).ready(function () {
+      $(".product-image").click(function () {
+        $(this).siblings(".product-details").slideToggle("slow");
+      });
+    });
+  </script>
+</body>
+
+</html>

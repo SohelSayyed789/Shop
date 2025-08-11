@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complete Order Button</title>
+  <style>
+    body {
+      background: #f1f5fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .truck-button {
+      position: relative;
+      padding: 40px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      border: none;
+      background: #1e3a8a;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      min-width: 300px;
+      transition: background 0.3s ease;
+    }
+
+    .truck {
+      position: absolute;
+      width: 50px;
+      height: 20px;
+      bottom: 10px;
+      left: 90px;
+      background:yellow;
+      border-radius: 4px;
+      /* display: flex; */
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .truck::before, .truck::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border: 3px solid #1e3a8a;
+      border-radius: 50%;
+    }
+
+    .truck::before {
+      left: 10px;
+    }
+
+    .truck::after {
+      right: 10px;
+    }
+
+    .default, .success {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+    }
+
+    .success {
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .success svg {
+      width: 22px;
+      height: 16px;
+      stroke: #10b981;
+      stroke-width: 2;
+      fill: none;
+      stroke-dasharray: 20px;
+      stroke-dashoffset: 20px;
+      transition: stroke-dashoffset 0.4s ease 0.4s;
+    }
+
+    .truck-button.done .default {
+      opacity: 0;
+    }
+
+    .truck-button.done .success {
+      opacity: 1;
+    }
+
+    .truck-button.done .success svg {
+      stroke-dashoffset: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="truck-button">
+    <span class="default">Complete Order</span>
+    <span class="success">Order Placed
+      <svg viewBox="0 0 12 10">
+        <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+      </svg>
+    </span>
+    <div class="truck"></div>
+  </button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script>
+    const button = document.querySelector('.truck-button');
+    const truck = button.querySelector('.truck');
+
+    button.addEventListener('click', () => {
+      if (!button.classList.contains('done')) {
+        // Start animation
+        gsap.to(truck, {
+          x: 180,
+          duration: 2.0,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            button.classList.add('done');
+          }
+        });
+      } else {
+        // Reset state
+        button.classList.remove('done');
+        gsap.set(truck, { x:0 });
+      }
+    });
+  </script>
+
+</body>
+</html>

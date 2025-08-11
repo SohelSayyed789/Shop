@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <style>
+        .container{
+            height: 490px;
+            width: 900px;
+            border: 2px solid black;
+            margin-left: 300px;
+            margin-top: 10%;
+            border-radius: 10px;
+            display: flex;
+            box-shadow: 0px 20px 40px;
+        }
+        .left-section{
+            width: 50%;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(130deg,green,yellow);
+        }
+        .right-section{
+            width: 50%;
+            margin-left: 55px;
+        }
+        input{
+            width:80%;
+            height:40px;
+            border-radius: 20px;
+            font-size: 15px;
+        }
+        button{
+            margin-left: 90px;
+            margin-top: 30px;
+            width: 30%;
+            height: 40px;
+            border-radius: 11px;
+            color: white;
+            background-color: blue;
+        }
+        button:hover{
+            background-color:rgb(63, 207, 63);
+        }
+        #tag{
+            margin-top: 30px;
+            font-size: 18px;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <img src="icon.jpg" alt="image">
+        </div>
+        <div class="right-section">
+            <h1>Register Page</h1>
+            <p><strong>Add your detials for go to login page</strong></p>
+            <label for="username">username</label><br>
+            <input type="text"id="username"required><br>
+            <label for="Email">Email</label><br>
+            <input type="email"id="email"required><br>
+            <label for="password">password</label><br>
+            <input type="password"id="password"required><br>
+            <button>Register</button><br>
+            <p id="tag">you have an allready account? <a href="logiin.html"color="blue">Login</a></p>
+
+        </div>
+    </div>
+</body>
+</html>
